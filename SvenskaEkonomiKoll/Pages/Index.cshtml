@@ -1,0 +1,172 @@
+﻿@page
+@model IndexModel
+
+<h1>💰 EkonomiKoll</h1>
+<p style="text-align:center;">
+    Ta kontroll över din ekonomi och nå dina mål snabbare.(Beräknas i månad!)
+</p>
+
+<form method="post">
+
+    <p>
+        Lön efter skatt
+        <span style="cursor:pointer;color:#1E3A5F;font-weight:bold;"
+              onclick="alert('Skriv den lön som faktiskt kommer in på ditt konto varje månad.')">
+            ⓘ
+        </span>      
+        <br />
+        <input asp-for="Lon" />
+    </p>
+
+    <p>
+        Hyra
+        <span style="cursor:pointer;color:#1E3A5F;font-weight:bold;"
+              onclick="alert('Din månadshyra inklusive avgift till bostadsrättsförening eller liknande kostnader.')">
+            ⓘ
+        </span>
+        <br />
+        <input asp-for="Hyra" />
+    </p>
+
+    <p>
+        Amortering
+        <span style="cursor:pointer;color:#1E3A5F;font-weight:bold;"
+              onclick="alert('Pengar du betalar tillbaka på lån varje månad, till exempel bolån.')">
+            ⓘ
+        </span>
+        <br />
+        <input asp-for="Amortering" />
+    </p>
+
+    <p>
+        Mat
+        <span style="cursor:pointer;color:#1E3A5F;font-weight:bold;"
+              onclick="alert('Pengar du lägger på mat, restauranger, fika och andra livsmedel varje månad.')">
+            ⓘ
+        </span>        
+        <br />
+        <input asp-for="Mat" />
+    </p>
+
+    <p>
+        Transport
+        <span style="cursor:pointer;color:#1E3A5F;font-weight:bold;"
+              onclick="alert('Bensinkostnader, kollektivtrafik, parkering, bilförsäkring och andra transportutgifter.')">
+            ⓘ
+        </span>        
+        <br />
+        <input asp-for="Transport" />
+    </p>
+
+    <p>
+        Övriga kostnader
+        <span style="cursor:pointer;color:#1E3A5F;font-weight:bold;"
+              onclick="alert('Övriga utgifter som mobilabonnemang, streaming, kläder, gym, försäkringar och liknande.')">
+            ⓘ        
+        </span>
+        <br />
+        <input asp-for="Ovrigt" />
+    </p>
+
+    <p>
+        Sparmål
+        <span style="cursor:pointer;color:#1E3A5F;font-weight:bold;"
+              onclick="alert('Hur mycket pengar du vill spara ihop totalt')">
+            ⓘ
+        </span>        
+        <br />
+        <input asp-for="Sparmal" />
+    </p>
+
+    <p>
+        Buffert
+        <span style="cursor:pointer;color:#1E3A5F;font-weight:bold;"
+              onclick="alert('Buffert är pengar du vill ha kvar som säkerhet efter utgifter eller köp.')">
+            ⓘ
+        </span>
+        <br />
+        <input asp-for="Sakerhetspengar" />
+    </p>
+
+    <p>
+        Pris på det du vill köpa:
+        <br />
+        <input asp-for="KopPris" />
+    </p>
+
+    <button type="submit">
+        Beräkna ekonomi
+    </button>
+
+</form>
+
+@if (Model.VisaResultat)
+{
+    <div class="resultat">
+        @if (Model.Status.StartsWith("❌"))
+        {
+            <h2>@Model.Status</h2>
+        }
+        else
+        {
+            <h2>📊 Resultat</h2>
+
+            <p>
+                Totala utgifter:
+                <strong>@Model.TotalaUtgifter kr</strong>
+            </p>
+
+            <p>
+                Pengar kvar:
+                <strong>@Model.PengarKvar kr</strong>
+            </p>
+
+            <p>
+                Tid till sparmål:
+                <strong>@Model.ManaderTillMal månader</strong>
+            </p>
+
+            <p>
+                Status:
+                <strong>@Model.Status</strong>
+            </p>
+
+            <p>
+                Köpråd:
+                <strong>@Model.Rekommendation</strong>
+            </p>
+
+            <hr />
+
+            <h2>📈 Vart pengarna går</h2>
+
+            <p>
+                🏠 Hyra:
+                <strong>@Model.HyraProcent %</strong>
+            </p>
+
+            <p>
+                🏠 Amortering:
+                <strong>@Model.AmorteringsProcent %</strong>
+            </p>
+
+            <p>
+                🍔 Mat:
+                <strong>@Model.MatProcent %</strong>
+            </p>
+
+            <p>
+                🚗 Transport:
+                <strong>@Model.TransportProcent %</strong>
+            </p>
+
+            <p>
+                📦 Övrigt:
+                <strong>@Model.OvrigtProcent %</strong>
+            </p>
+        }
+
+        
+
+    </div>
+}
